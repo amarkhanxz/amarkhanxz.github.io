@@ -1,7 +1,7 @@
 // Your booking and payment links. Paste a link between the quotes and the matching buttons use it.
 // While a link is empty, the button opens the contact form instead.
 const LINKS={
-'chat|':'',
+'chat|':'https://cal.com/amarz-pu7bnm/15min',
 'consult|':'',
 'coffee|':'',
 'shop|Shopify store bundle':'',
@@ -38,9 +38,10 @@ const choose=v=>{if(!fm||!v)return;const [k,item]=v.split('|'),radio=$('#w-'+k);
 $$('[data-go]').forEach(a=>{const l=LINKS[a.dataset.go];if(l){a.href=l;a.target='_blank';a.rel='noopener';return}a.addEventListener('click',()=>{next=a.dataset.go;if(fm)choose(next);else try{sessionStorage.setItem('go',next)}catch{}})});
 if(fm){let v='';try{v=sessionStorage.getItem('go')||'';sessionStorage.removeItem('go')}catch{}choose(v);steps();
 const nt=$('#nt'),val=i=>$(i).value.trim();$$('[name=w]',fm).forEach(x=>x.onchange=steps);fm.onsubmit=e=>e.preventDefault();
-const text=()=>{const k=kind(),about=$$('[type=checkbox]:checked',fm).map(x=>x.value).join(', '),extra={shoot:val('#dt'),shop:$('#pd').value,course:$('#cs').value}[k]??(['demo','chat','consult'].includes(k)?about:'');return ['Hi Amar,','','I would like: '+$('[name=w]:checked',fm).value,extra&&'Details: '+extra,'Name: '+val('#nm'),'Email: '+val('#em'),'Phone: '+val('#ph'),val('#ms')&&'\n'+val('#ms')].filter((x,i)=>x||i===1).join('\n')};
+const details=()=>{const k=kind(),about=$$('[type=checkbox]:checked',fm).map(x=>x.value).join(', ');return {shoot:val('#dt'),shop:$('#pd').value,course:$('#cs').value}[k]??(['demo','chat','consult'].includes(k)?about:'')},want=()=>$('[name=w]:checked',fm).value;
+const text=()=>['Hi Amar,','','I would like: '+want(),details()&&'Details: '+details(),'Name: '+val('#nm'),'Email: '+val('#em'),'Phone: '+val('#ph'),val('#ms')&&'\n'+val('#ms')].filter((x,i)=>x||i===1).join('\n');
 const sm=$('#sm');sm.onclick=async()=>{if(!fm.reportValidity())return;sm.disabled=true;sm.textContent='Sending';nt.textContent='';
-try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:val('#nm'),email:val('#em'),text:text(),website:$('#wb').value})});if(!r.ok)throw 0;fm.reset();steps();nt.textContent='Thank you. Your message is sent, and I will reply by email.'}
+try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:val('#nm'),email:val('#em'),phone:val('#ph'),want:want(),details:details(),message:val('#ms'),text:text(),website:$('#wb').value})});if(!r.ok)throw 0;fm.reset();steps();nt.textContent='Thank you. Your message is sent, and I will reply by email.'}
 catch{nt.textContent='Your message was not sent. Please email hello@amarakram.com or use the Instagram button.'}
 sm.disabled=false;sm.textContent='Send message'};
 $('#cp').onclick=()=>{if(!fm.reportValidity())return;navigator.clipboard.writeText(text()).then(()=>{nt.textContent='Your message is copied. Paste it into a message to @amar_designx.';window.open('https://www.instagram.com/amar_designx/','_blank','noopener')},()=>nt.textContent='Copying did not work. Please message @amar_designx on Instagram.')}}

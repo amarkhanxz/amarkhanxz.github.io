@@ -35,7 +35,24 @@ function read(file) {
   if (d.draft === 'true') return;
   const slug = file.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   if (!slug || existsSync(`dist/${slug}.html`)) return console.warn('Skipped, that page name is already used:', file);
-  return { ...d, slug, day: (d.date || '').slice(0, 10), body: m[2] };
+  return { ...d, slug, day: (d.date || '').slice(0, 10), body: m[2].split('\n').map((l) => { const v = video(l); return v === l ? l : `\n${v}\n`; }).join('\n') };
+}
+
+// A YouTube, TikTok or Instagram link on a line of its own becomes a video in the post.
+function video(line) {
+  const u = line.trim().replace(/^<(.*)>$/, '$1').replace(/^\[[^\]]*\]\((\S+?)\)$/, '$1').replace(/\\([_&-])/g, '$1').replace(/&amp;/g, '&');
+  if (!/^https?:\/\/\S+$/.test(u)) return line;
+  const tall = (src, name) => `<div class="vd tall"><iframe src="${src}" title="${name} video" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`;
+  let m = u.match(/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:\S*&)?v=|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/);
+  if (m) {
+    const src = `https://www.youtube-nocookie.com/embed/${m[1]}`;
+    return u.includes('/shorts/') ? tall(src, 'YouTube') : tall(src, 'YouTube').replace('vd tall', 'vd');
+  }
+  m = u.match(/^https?:\/\/(?:www\.)?tiktok\.com\/@[\w.-]+\/video\/(\d+)/);
+  if (m) return tall(`https://www.tiktok.com/embed/v2/${m[1]}`, 'TikTok');
+  m = u.match(/^https?:\/\/(?:www\.)?instagram\.com\/(?:[\w.]+\/)?(reel|p)\/([\w-]+)/);
+  if (m) return tall(`https://www.instagram.com/${m[1]}/${m[2]}/embed`, 'Instagram');
+  return line;
 }
 
 const posts = (existsSync('posts') ? readdirSync('posts') : []).filter((f) => f.endsWith('.md')).map(read).filter(Boolean)
