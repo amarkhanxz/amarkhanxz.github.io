@@ -1,7 +1,21 @@
-// Put your business email here, for example 'hello@yourdomain.ie'. The email button uses it.
-const EMAIL='hello@amarakram.com';
-// Put your Buy Me a Coffee page here, for example 'https://buymeacoffee.com/yourname'.
-const COFFEE='';
+// Your booking and payment links. Paste a link between the quotes and the matching buttons use it.
+// While a link is empty, the button opens the contact form instead.
+const LINKS={
+'chat|':'',
+'consult|':'',
+'coffee|':'',
+'shop|Shopify store bundle':'',
+'shop|Social media design pack':'',
+'shop|T-shirt design bundle':'',
+'shop|WordPress website bundle':'',
+'shop|Font and brand kit':'',
+'shop|3D product mockups':'',
+'shop|DesignX supporter t-shirt':'',
+'course|Web development':'',
+'course|UI/UX design in Figma':'',
+'course|Selling on Amazon':'',
+'course|AI automation and calling agents':''
+};
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 // Header and menu
@@ -21,10 +35,13 @@ const tee=$('#tee');if(tee){const sw=$$('.sw button');sw.forEach(b=>b.onclick=()
 const fm=$('#fm');let next='';
 const kind=()=>$('[name=w]:checked',fm).dataset.k,steps=()=>$$('[data-for]',fm).forEach(x=>x.hidden=!x.dataset.for.split(' ').includes(kind()));
 const choose=v=>{if(!fm||!v)return;const [k,item]=v.split('|'),radio=$('#w-'+k);if(!radio)return;radio.checked=true;steps();if(!item)return;if(k==='demo')$$('[type=checkbox]',fm).forEach(c=>c.checked=c.value===item);const list=$(k==='course'?'#cs':'#pd');[...list.options].forEach(o=>{if(o.value.startsWith(item))list.value=o.value})};
-$$('[data-go]').forEach(a=>{if(COFFEE&&a.dataset.go==='coffee|'){a.href=COFFEE;return}a.addEventListener('click',()=>{next=a.dataset.go;if(fm)choose(next);else try{sessionStorage.setItem('go',next)}catch{}})});
+$$('[data-go]').forEach(a=>{const l=LINKS[a.dataset.go];if(l){a.href=l;a.target='_blank';a.rel='noopener';return}a.addEventListener('click',()=>{next=a.dataset.go;if(fm)choose(next);else try{sessionStorage.setItem('go',next)}catch{}})});
 if(fm){let v='';try{v=sessionStorage.getItem('go')||'';sessionStorage.removeItem('go')}catch{}choose(v);steps();
 const nt=$('#nt'),val=i=>$(i).value.trim();$$('[name=w]',fm).forEach(x=>x.onchange=steps);fm.onsubmit=e=>e.preventDefault();
 const text=()=>{const k=kind(),about=$$('[type=checkbox]:checked',fm).map(x=>x.value).join(', '),extra={shoot:val('#dt'),shop:$('#pd').value,course:$('#cs').value}[k]??(['demo','chat','consult'].includes(k)?about:'');return ['Hi Amar,','','I would like: '+$('[name=w]:checked',fm).value,extra&&'Details: '+extra,'Name: '+val('#nm'),'Email: '+val('#em'),'Phone: '+val('#ph'),val('#ms')&&'\n'+val('#ms')].filter((x,i)=>x||i===1).join('\n')};
-$('#sm').onclick=()=>{if(!fm.reportValidity())return;location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Website enquiry from '+val('#nm'))}&body=${encodeURIComponent(text())}`;nt.textContent='Your email app should open with the message ready. Press send there.'};
+const sm=$('#sm');sm.onclick=async()=>{if(!fm.reportValidity())return;sm.disabled=true;sm.textContent='Sending';nt.textContent='';
+try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:val('#nm'),email:val('#em'),text:text(),website:$('#wb').value})});if(!r.ok)throw 0;fm.reset();steps();nt.textContent='Thank you. Your message is sent, and I will reply by email.'}
+catch{nt.textContent='Your message was not sent. Please email hello@amarakram.com or use the Instagram button.'}
+sm.disabled=false;sm.textContent='Send message'};
 $('#cp').onclick=()=>{if(!fm.reportValidity())return;navigator.clipboard.writeText(text()).then(()=>{nt.textContent='Your message is copied. Paste it into a message to @amar_designx.';window.open('https://www.instagram.com/amar_designx/','_blank','noopener')},()=>nt.textContent='Copying did not work. Please message @amar_designx on Instagram.')}}
 }
