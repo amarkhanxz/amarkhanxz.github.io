@@ -1,9 +1,10 @@
-// Receives the contact form and emails it to Amar.
+// Receives the contact form, emails it to Amar and adds a row to his Google Sheet.
+// SHEET_URL is set in Cloudflare, not here, so the address stays private.
 const reply = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const clean = (v, max) => String(v ?? '').replace(/\r/g, '').trim().slice(0, max);
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname !== '/api/contact') return reply(404, { ok: false });
     if (request.method !== 'POST') return reply(405, { ok: false });
@@ -19,6 +20,13 @@ export default {
     const email = clean(data.email, 200);
     const text = clean(data.text, 5000);
     if (!name || !text || !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email)) return reply(400, { ok: false });
+
+    if (env.SHEET_URL) {
+      const row = { name, email, phone: clean(data.phone, 40), want: clean(data.want, 100), details: clean(data.details, 300), message: clean(data.message, 4000) };
+      ctx.waitUntil(fetch(env.SHEET_URL, { method: 'POST', redirect: 'manual', body: JSON.stringify(row) })
+        .then((r) => { if (r.status !== 200 && r.status !== 302) console.error('Sheet failed', r.status); })
+        .catch((error) => console.error('Sheet failed', error?.message)));
+    }
 
     try {
       await env.EMAIL.send({
