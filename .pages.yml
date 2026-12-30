@@ -1,0 +1,41 @@
+media:
+  input: img/blog
+  output: /img/blog
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, category]
+      primary: title
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: select
+        options:
+          values: [Websites, Marketing, Branding, AI and automation, Photo and video, Projects]
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: summary
+        label: Short summary (shown on Google)
+        type: text
+        required: true
+      - name: image
+        label: Picture
+        type: image
+      - name: draft
+        label: Draft (tick to keep it hidden)
+        type: boolean
+      - name: body
+        label: Your post
+        type: rich-text
