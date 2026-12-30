@@ -12,13 +12,13 @@ Home, services (8 pages), work, shop, courses, blog (7 posts), about and contact
 
 Open `index.html` in a browser.
 
-## Things to fill in
+## Settings
 
 At the top of `app.js`:
 
 - `EMAIL`: the address the contact form sends to
 - `COFFEE`: your Buy Me a Coffee link
 
-## Put it live
+## Hosting
 
-GitHub Pages serves the `main` branch from the root folder.
+Live at https://amarakram.com on Cloudflare Pages. Every change saved to `main` is published automatically.

@@ -1,5 +1,5 @@
 // Put your business email here, for example 'hello@yourdomain.ie'. The email button uses it.
-const EMAIL='';
+const EMAIL='hello@amarakram.com';
 // Put your Buy Me a Coffee page here, for example 'https://buymeacoffee.com/yourname'.
 const COFFEE='';
 {
