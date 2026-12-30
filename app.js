@@ -3,18 +3,18 @@
 const LINKS={
 'chat|':'https://cal.com/amarz-pu7bnm/15min',
 'consult|':'',
-'coffee|':'',
-'shop|Shopify store bundle':'',
-'shop|Social media design pack':'',
-'shop|T-shirt design bundle':'',
-'shop|WordPress website bundle':'',
-'shop|Font and brand kit':'',
-'shop|3D product mockups':'',
+'coffee|':'https://buy.stripe.com/7sYcN73FFdQQfrj4XwcjS0a',
+'shop|Shopify store bundle':'https://buy.stripe.com/dRmaEZ3FF6oo6UNahQcjS00',
+'shop|Social media design pack':'https://buy.stripe.com/4gM3cx5NN4gg1AtahQcjS01',
+'shop|T-shirt design bundle':'https://buy.stripe.com/3cI8wR4JJ1442ExblUcjS02',
+'shop|WordPress website bundle':'https://buy.stripe.com/8x24gB0tt3cccf7blUcjS03',
+'shop|Font and brand kit':'https://buy.stripe.com/bJeeVf4JJdQQ4MF1LkcjS04',
+'shop|3D product mockups':'https://buy.stripe.com/aFaeVfb87dQQfrjfCacjS05',
 'shop|DesignX supporter t-shirt':'',
-'course|Web development':'',
-'course|UI/UX design in Figma':'',
-'course|Selling on Amazon':'',
-'course|AI automation and calling agents':''
+'course|Web development':'https://buy.stripe.com/fZuaEZccb5kk6UN1LkcjS06',
+'course|UI/UX design in Figma':'https://buy.stripe.com/bJe5kF0ttdQQ1At2PocjS07',
+'course|Selling on Amazon':'https://buy.stripe.com/28E5kF8ZZ7ss6UN61AcjS08',
+'course|AI automation and calling agents':'https://buy.stripe.com/28E5kF7VVfYYfrj2PocjS09'
 };
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -35,7 +35,7 @@ const tee=$('#tee');if(tee){const sw=$$('.sw button');sw.forEach(b=>b.onclick=()
 const fm=$('#fm');let next='';
 const kind=()=>$('[name=w]:checked',fm).dataset.k,steps=()=>$$('[data-for]',fm).forEach(x=>x.hidden=!x.dataset.for.split(' ').includes(kind()));
 const choose=v=>{if(!fm||!v)return;const [k,item]=v.split('|'),radio=$('#w-'+k);if(!radio)return;radio.checked=true;steps();if(!item)return;if(k==='demo')$$('[type=checkbox]',fm).forEach(c=>c.checked=c.value===item);const list=$(k==='course'?'#cs':'#pd');[...list.options].forEach(o=>{if(o.value.startsWith(item))list.value=o.value})};
-$$('[data-go]').forEach(a=>{const l=LINKS[a.dataset.go];if(l){a.href=l;a.target='_blank';a.rel='noopener';return}a.addEventListener('click',()=>{next=a.dataset.go;if(fm)choose(next);else try{sessionStorage.setItem('go',next)}catch{}})});
+$$('[data-go]').forEach(a=>{const l=LINKS[a.dataset.go];if(l){a.href=l;a.target='_blank';a.rel='noopener';if(a.dataset.go.startsWith('shop|'))a.textContent='Buy now';return}a.addEventListener('click',()=>{next=a.dataset.go;if(fm)choose(next);else try{sessionStorage.setItem('go',next)}catch{}})});
 if(fm){let v='';try{v=sessionStorage.getItem('go')||'';sessionStorage.removeItem('go')}catch{}choose(v);steps();
 const nt=$('#nt'),val=i=>$(i).value.trim();$$('[name=w]',fm).forEach(x=>x.onchange=steps);fm.onsubmit=e=>e.preventDefault();
 const details=()=>{const k=kind(),about=$$('[type=checkbox]:checked',fm).map(x=>x.value).join(', ');return {shoot:val('#dt'),shop:$('#pd').value,course:$('#cs').value}[k]??(['demo','chat','consult'].includes(k)?about:'')},want=()=>$('[name=w]:checked',fm).value;
