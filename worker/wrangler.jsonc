@@ -1,0 +1,12 @@
+{
+  "name": "amarakram-contact",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "observability": { "enabled": true },
+  "routes": [
+    { "pattern": "amarakram.com/api/*", "zone_name": "amarakram.com" },
+    { "pattern": "www.amarakram.com/api/*", "zone_name": "amarakram.com" }
+  ],
+  "send_email": [{ "name": "EMAIL", "destination_address": "thisis.amarz@gmail.com" }]
+}
