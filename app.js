@@ -30,6 +30,8 @@ if(views.length){const go=()=>{const k=location.hash.slice(1);if(k==='main')retu
 const pick=(bs,b)=>bs.forEach(x=>x.setAttribute('aria-pressed',x===b)),fs=$$('[data-f]');fs.forEach(b=>b.onclick=()=>{pick(fs,b);$$('#pg .pj').forEach(p=>{p.hidden=!!b.dataset.f&&p.dataset.k!==b.dataset.f})});
 // Videos start from a big play button
 $$('.vs video').forEach(v=>{const b=document.createElement('button');b.className='pl';b.setAttribute('aria-label','Play '+v.getAttribute('aria-label'));v.controls=false;v.parentNode.classList.add('vb');v.after(b);b.onclick=()=>{b.remove();v.controls=true;$$('video').forEach(x=>x!==v&&x.pause());v.play();v.focus()}});
+// Company videos load from YouTube only after a tap
+$$('.yt').forEach(a=>a.onclick=e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0';f.title=a.getAttribute('aria-label').slice(5);f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';a.replaceWith(f);f.focus()});
 // Large picture
 const dg=$('#dg'),di=$('#di');$$('.cv').forEach(b=>b.onclick=()=>{di.replaceChildren(b.firstElementChild.cloneNode(true));$$('img',di).forEach(i=>i.loading='eager');dg.showModal()});$('#dx').onclick=()=>dg.close();dg.onclick=e=>{if(e.target===dg)dg.close()};
 // T-shirt colours
