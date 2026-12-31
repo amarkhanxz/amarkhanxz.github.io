@@ -1,6 +1,7 @@
 // Your booking and payment links. Paste a link between the quotes and the matching buttons use it.
 // While a link is empty, the button opens the contact form instead.
 const LINKS={
+'pay|shoot':'https://buy.stripe.com/eVq00l0ttdQQcf7blUcjS0c',
 'chat|':'https://cal.com/amarz-pu7bnm/15min',
 'consult|':'https://cal.com/amarz-pu7bnm/one-hour-consultation',
 'coffee|':'https://buy.stripe.com/7sYcN73FFdQQfrj4XwcjS0a',
