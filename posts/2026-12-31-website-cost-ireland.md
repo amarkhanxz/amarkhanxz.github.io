@@ -11,7 +11,7 @@ draft: false
 
 I'm a web designer in Dublin. To give you a straight answer, I compared the prices Irish web companies published in 2026. Here is what I found, what pushes a price up, and how to avoid paying for things you don't need.
 
-> **New business? Your website could be free.** I'm building free websites for the first 10 new businesses that get in touch. You only pay for your own domain and hosting, no more than €50 for the first year. [Send me an enquiry](contact.html).
+> **New business? Your website could be free.** I'm building free websites for the first 10 new businesses that get in touch. You only pay for your own domain and hosting, under €50 for the first year. [See what's included](#free-website).
 
 ## Website prices in Ireland at a glance
 
@@ -100,16 +100,32 @@ The biggest risk is paying first and not liking the result. I work the other way
 
 Tell me what your business does and I'll show you what your [website](websites.html) could look like. [Get your free demo](contact.html), or book a free 15-minute chat on the same page.
 
-## Free website for the first 10 new businesses
+<h2 id="free-website">Free website for the first 10 new businesses</h2>
 
-Starting a business is expensive, so I want to help 10 new ones get online.
+Starting a business is expensive. I'll help 10 new ones turn their idea into a real website, and my work is free.
 
-- **My work is free.** I design and build your small business website, and there is no charge for my time.
-- **You pay only for your domain and hosting.** I'll set you up with low-cost options, so it will be no more than €50 for the first year. They belong to you.
-- **There are 10 places.** They go to the first 10 new businesses that get in touch. We agree what your website will include before I start.
-- **Happy with it?** You can [buy me a coffee](https://buy.stripe.com/7sYcN73FFdQQfrj4XwcjS0a) if you like. It's completely optional.
+**What you get**
 
-To ask for a place, [send me an enquiry](contact.html). Choose "A free demo", then tell me your business name and what you do.
+- A website with up to 5 pages, designed and built for your business
+- One round of changes
+- It works on phones and has a way for customers to contact you
+- The website, domain and hosting belong to you
+
+**What you pay**
+
+- Only what your website needs, such as your domain and hosting. I'll keep that under €50 for the first year.
+- If you want an extra that costs money, such as a paid tool, I'll tell you the price first and you decide.
+- Domain and hosting renew every year, and you pay that directly.
+
+**What I ask for in return**
+
+- Honest feedback about working with me, good or bad, that I can share on my website
+- Permission to show your website in [my portfolio](work.html)
+- A small "Website by Amar Akram" link at the bottom of your website
+
+Online shops, custom apps and logos are not part of this offer, but I can give you a price for them. If you love your website, you can [buy me a coffee](https://buy.stripe.com/7sYcN73FFdQQfrj4XwcjS0a). It's optional.
+
+There are 10 places, and they go to the first 10 new businesses that get in touch. To ask for one, [send me an enquiry](contact.html). Choose "A free demo", then tell me your business name and what you do.
 
 ## Quick answers
 
