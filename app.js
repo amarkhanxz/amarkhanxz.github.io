@@ -28,6 +28,8 @@ const views=$$('.vw'),mark=p=>$$('[data-n]').forEach(a=>a.dataset.n===p?a.setAtt
 if(views.length){const go=()=>{const k=location.hash.slice(1);if(k==='main')return;const v=document.getElementById('v-'+k)||$('#v-index');views.forEach(x=>x.hidden=x!==v);document.title=v.dataset.t;mark(k);scrollTo(0,0)};addEventListener('hashchange',go);if(location.hash)go()}else mark(document.body.dataset.p);
 // Work filter
 const pick=(bs,b)=>bs.forEach(x=>x.setAttribute('aria-pressed',x===b)),fs=$$('[data-f]');fs.forEach(b=>b.onclick=()=>{pick(fs,b);$$('#pg .pj').forEach(p=>{p.hidden=!!b.dataset.f&&p.dataset.k!==b.dataset.f})});
+// Videos start from a big play button
+$$('.vs video').forEach(v=>{const b=document.createElement('button');b.className='pl';b.setAttribute('aria-label','Play '+v.getAttribute('aria-label'));v.controls=false;v.parentNode.classList.add('vb');v.after(b);b.onclick=()=>{b.remove();v.controls=true;$$('video').forEach(x=>x!==v&&x.pause());v.play();v.focus()}});
 // Large picture
 const dg=$('#dg'),di=$('#di');$$('.cv').forEach(b=>b.onclick=()=>{di.replaceChildren(b.firstElementChild.cloneNode(true));$$('img',di).forEach(i=>i.loading='eager');dg.showModal()});$('#dx').onclick=()=>dg.close();dg.onclick=e=>{if(e.target===dg)dg.close()};
 // T-shirt colours
