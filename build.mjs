@@ -89,10 +89,16 @@ writeFileSync('dist/index.html', home.replace(list[0], () => list[1] + rows + li
 
 const map = readFileSync('sitemap.xml', 'utf8');
 writeFileSync('dist/sitemap.xml', map.replace('</urlset>', () => posts.map((p) => `<url><loc>${SITE + p.slug}</loc></url>\n`).join('') + '</urlset>'));
-// Give the script and styles a new address when they change, so visitors never get an old copy.
-const tag = (f) => f + '?v=' + createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 8);
+// Give the script and styles a new file name when they change, so visitors never get an old copy.
+const named = (f) => {
+  const [name, ext] = f.split('.');
+  const out = `${name}.${createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 8)}.${ext}`;
+  cpSync(f, 'dist/' + out);
+  return out;
+};
+const css = named('style.css'), js = named('app.js');
 for (const f of readdirSync('dist')) if (f.endsWith('.html')) {
   const h = readFileSync('dist/' + f, 'utf8');
-  writeFileSync('dist/' + f, h.replace('href="style.css"', `href="${tag('style.css')}"`).replace('src="app.js"', `src="${tag('app.js')}"`));
+  writeFileSync('dist/' + f, h.replace('href="style.css"', `href="${css}"`).replace('src="app.js"', `src="${js}"`));
 }
 console.log(posts.length + ' posts built');

@@ -2,7 +2,7 @@
 // While a link is empty, the button opens the contact form instead.
 const LINKS={
 'chat|':'https://cal.com/amarz-pu7bnm/15min',
-'consult|':'',
+'consult|':'https://cal.com/amarz-pu7bnm/one-hour-consultation',
 'coffee|':'https://buy.stripe.com/7sYcN73FFdQQfrj4XwcjS0a',
 'shop|Shopify store bundle':'https://buy.stripe.com/dRmaEZ3FF6oo6UNahQcjS00',
 'shop|Social media design pack':'https://buy.stripe.com/4gM3cx5NN4gg1AtahQcjS01',
