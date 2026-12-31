@@ -5,11 +5,13 @@ date: 2026-12-31
 summary: A small business website in Ireland costs about €600 to €4,000 from a freelancer, or €1,500 to €10,000 from an agency. See what changes the price.
 image: /img/blog/website-cost-ireland-2027.jpg
 alt: Chart of typical website prices in Ireland for 2027, by type of website
-draft: true
+draft: false
 ---
 **Short answer:** a small business website in Ireland usually costs **€600 to €4,000 from a freelancer** and **€1,500 to €10,000 from an agency**. An online shop starts at about €2,500. If you build it yourself, expect to pay about €60 to €420 a year.
 
 I'm a web designer in Dublin. To give you a straight answer, I compared the prices Irish web companies published in 2026. Here is what I found, what pushes a price up, and how to avoid paying for things you don't need.
+
+> **New business? Your website could be free.** I'm building free websites for the first 10 new businesses that get in touch. You only pay for your own domain and hosting, no more than €50 for the first year. [Send me an enquiry](contact.html).
 
 ## Website prices in Ireland at a glance
 
@@ -97,6 +99,17 @@ The biggest risk is paying first and not liking the result. I work the other way
 - **You can get the rest in one place.** I also do [branding](branding.html), photos, Google setup and [AI call agents](ai-automation.html) that answer when you can't.
 
 Tell me what your business does and I'll show you what your [website](websites.html) could look like. [Get your free demo](contact.html), or book a free 15-minute chat on the same page.
+
+## Free website for the first 10 new businesses
+
+Starting a business is expensive, so I want to help 10 new ones get online.
+
+- **My work is free.** I design and build your small business website, and there is no charge for my time.
+- **You pay only for your domain and hosting.** I'll set you up with low-cost options, so it will be no more than €50 for the first year. They belong to you.
+- **There are 10 places.** They go to the first 10 new businesses that get in touch. We agree what your website will include before I start.
+- **Happy with it?** You can [buy me a coffee](https://buy.stripe.com/7sYcN73FFdQQfrj4XwcjS0a) if you like. It's completely optional.
+
+To ask for a place, [send me an enquiry](contact.html). Choose "A free demo", then tell me your business name and what you do.
 
 ## Quick answers
 
