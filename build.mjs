@@ -63,16 +63,18 @@ const ad = shell.match(/<section class="cta">[\s\S]*?<\/section>/)[0];
 for (const p of posts) {
   const url = SITE + p.slug, about = p.summary || p.title;
   const when = /^\d{4}-\d{2}-\d{2}$/.test(p.day) ? new Date(p.day + 'T12:00:00Z').toLocaleDateString('en-IE', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-  const cover = p.image ? `<img src="${esc(p.image)}" alt="">` : '';
+  const cover = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.alt || p.title)}">` : '';
   let h = shell;
-  h = swap(h, /<title>[\s\S]*?<\/title>/, `<title>${esc(p.title)} | Amar Akram</title>`);
+  h = swap(h, /<title>[\s\S]*?<\/title>/, `<title>${esc(p.title.length > 47 ? p.title : p.title + ' | Amar Akram')}</title>`);
   h = swap(h, /<meta name="description"[^>]*>/, `<meta name="description" content="${esc(about)}">`);
   h = swap(h, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}">`);
   h = swap(h, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}">`);
   h = swap(h, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(p.title)}">`);
   h = swap(h, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${esc(about)}">`);
   if (p.image) h = swap(h, /<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${esc(new URL(p.image, SITE).href)}">`);
-  h = swap(h, /<main id="main">[\s\S]*?<\/main>/, `<main id="main"><article class="po"><p class="cr"><a href="blog.html">Blog</a></p><h1 class="s">${esc(p.title)}</h1><p class="ld">${esc(p.summary || '')}</p>${when ? `<p>${when}</p>` : ''}${cover}${marked.parse(p.body)}</article>${ad}</main>`);
+  const data = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: about, datePublished: p.day || undefined, mainEntityOfPage: url, image: p.image ? new URL(p.image, SITE).href : undefined, author: { '@type': 'Person', name: 'Amar Akram', url: SITE + 'about' } };
+  h = swap(h, /<\/head>/, `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script></head>`);
+  h = swap(h, /<main id="main">[\s\S]*?<\/main>/, `<main id="main"><article class="po"><p class="cr"><a href="blog.html">Blog</a></p><h1 class="s">${esc(p.title)}</h1><p class="ld">${esc(p.summary || '')}</p>${when ? `<p>${when}</p>` : ''}${cover}${marked.parse(p.body).replace(/<table>/g, '<div class="ptb"><table>').replace(/<\/table>/g, '</table></div>')}</article>${ad}</main>`);
   writeFileSync(`dist/${p.slug}.html`, h);
 }
 
