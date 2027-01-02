@@ -1,0 +1,39 @@
+# Publishes blog posts at their time. Put a post in .github/scheduled with the
+# UTC time in front of its name: 2027-01-02T0440Z--2027-01-01-my-post.md
+name: Publish scheduled blog posts
+on:
+  schedule:
+    - cron: '10,25,40,55 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/scheduled/**', '.github/workflows/publish-scheduled.yml']
+permissions:
+  contents: write
+concurrency: publish-scheduled
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Move posts that are due
+        run: |
+          now=$(date -u +%Y-%m-%dT%H%MZ)
+          shopt -s nullglob
+          for f in .github/scheduled/*Z--*; do
+            name=$(basename "$f")
+            due=${name%%--*}
+            if [[ "$due" > "$now" ]]; then echo "Waiting: $name"; continue; fi
+            if [[ "$name" == *.md ]]; then
+              git mv "$f" "posts/${name#*--}"
+            else
+              git rm -q "$f"
+            fi
+            echo "Done: $name"
+          done
+          if git diff --cached --quiet; then echo "Nothing due"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish scheduled blog post"
+          git push
