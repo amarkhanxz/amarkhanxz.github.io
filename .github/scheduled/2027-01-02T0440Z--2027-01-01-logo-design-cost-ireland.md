@@ -126,3 +126,5 @@ They are usually priced separately. See my guide to [website prices in Ireland](
 ---
 
 *Checked on 1 January 2027. Prices come from public guides by Irish design companies, including [designsforgrowth.ie](https://www.designsforgrowth.ie/blog/how-much-does-branding-cost-in-ireland), [sevenoways.com](https://sevenoways.com/blog/logo-branding-cost-ireland/) and [simplydesign.ie](https://simplydesign.ie/logo-design-cost-ireland/). This is general information, not legal advice.*
+
+<style>@media(max-width:600px){.po .ptb table{min-width:0;width:100%}.po .ptb th,.po .ptb td{white-space:normal;padding-right:12px;font-size:16px}}</style>
